@@ -1310,7 +1310,7 @@ initMap();route();
 /* ---------- talk to an expert: inquiry form (nothing required; sends to info@) ---------- */
 (()=>{
 const form=document.getElementById("askf"); if(!form) return;
-const TO="info@speciallogistics.net";
+const TO="info@shipslg.com";
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const COUNTRIES=(window.SLG_COUNTRIES||[]).slice().sort((a,b)=>a.localeCompare(b));

@@ -1354,6 +1354,7 @@ initMap();route();
 (()=>{
 const form=document.getElementById("askf"); if(!form) return;
 const TO="info@shipslg.com";
+const API="https://api.shipslg.com/inquiry"; /* SLG inquiry connector: worker/inquiry, saves to SharePoint and posts to Slack */
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const COUNTRIES=(window.SLG_COUNTRIES||[]).slice().sort((a,b)=>a.localeCompare(b));
@@ -1445,12 +1446,12 @@ form.addEventListener("submit",async e=>{
   const about=[get("Destination country"),get("Lane")].filter(Boolean).join(", ");
   const subject=`Website inquiry${get("Request")?": "+get("Request"):""}${about?" ("+about+")":""}${get("Name")?" from "+get("Name"):""}`;
   send.disabled=true; send.textContent="Sending…"; msg.textContent="";
-  const data={_subject:subject,_template:"table",_captcha:"false"}; rows.forEach(([k,v])=>data[k]=v); if(email) data._replyto=email;
+  const data={_page:location.href}; rows.forEach(([k,v])=>data[k]=v);
   try{
     const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),12000);
-    const r=await fetch(`https://formsubmit.co/ajax/${TO}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl.signal});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ctl.signal});
     clearTimeout(t); const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==="false") throw new Error(j.message||"send failed");
+    if(!r.ok||!j.ok) throw new Error(j.error||"send failed");
     form.hidden=true; done.hidden=false; done.focus({preventScroll:true}); done.scrollIntoView({behavior:"smooth",block:"center"});
   }catch(err){
     msg.innerHTML=`We couldn't send that from here. <a href="#" id="askmail">Open it in your email app</a> instead, or call +1 574 326 3152.`; msg.classList.add("err");

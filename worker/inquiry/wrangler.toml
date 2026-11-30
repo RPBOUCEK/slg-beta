@@ -1,0 +1,9 @@
+name = "slg-inquiry"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Served at https://api.shipslg.com/inquiry (Cloudflare creates the DNS record for a custom domain)
+routes = [{ pattern = "api.shipslg.com", custom_domain = true }]
+
+# Secrets (set with `wrangler secret put NAME`, never committed):
+# MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, SP_SITE_ID, SP_LIST_ID, SLACK_WEBHOOK_URL

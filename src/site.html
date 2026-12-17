@@ -808,7 +808,7 @@
   .pv .upd h2 a:hover{text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:3px;text-underline-offset:4px}
   .upd time{font-size:15px;font-weight:700;line-height:1.65}
   .updlink{margin-top:18px!important}
-  .updlink a,.updshare a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+  .updlink a,.updshare a,.pv .upd p a,.updbody p a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
   .pv .updshare{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
   .updshare .btn{font-family:inherit;cursor:pointer}
   #p-updates .sub a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -1089,7 +1089,7 @@
   <section class="lup wrap" aria-label="Latest updates" data-date="2026-12-17">
     <h2>Latest updates</h2>
     <time datetime="2026-12-17">December 17, 2026</time>
-    <a class="lupt" href="#updatewebsite" data-nav>Our website is now shipslg.com</a>
+    <a class="lupt" href="#updateholiday" data-nav>Holiday Schedule</a>
     <a class="lupa" href="#updates" data-nav aria-label="See all updates">See all</a>
   </section>
   <section class="cta people"><div class="wrap">
@@ -1500,11 +1500,34 @@
   <section class="sec wrap pvsec">
     <div class="pv">
       <article class="upd"><time datetime="2026-12-17">December 17, 2026</time>
+        <div><h2><a href="#updateholiday" data-nav>Holiday Schedule</a></h2>
+        <p>Our office will be closed on Christmas Day, Friday, December 25, 2026, and New Year&rsquo;s Day, Friday, January 1, 2027, in observance of the national holidays in the USA.</p>
+        <p>Otherwise, we are open and operating as usual through the end of the year.</p>
+        <p>Need help? Email <a href="mailto:info@shipslg.com">info@shipslg.com</a> or use our <a href="#contact" data-nav data-scroll="ask">contact form</a>.</p>
+        <p class="updlink"><a href="#updateholiday" data-nav>Open this update to share it</a></p></div></article>
+      <article class="upd"><time datetime="2026-12-17">December 17, 2026</time>
         <div><h2><a href="#updatewebsite" data-nav>Our website is now shipslg.com</a></h2>
         <p>We launched our new website, shipslg.com, on November 12, 2026. Our previous address, speciallogistics.net, is still active and will bring you to the new site.</p>
         <p>Our email addresses are moving to @shipslg.com as well. During the change you may hear from us at either address, and messages sent to our speciallogistics.net addresses still reach us.</p>
         <p class="updlink"><a href="#updatewebsite" data-nav>Open this update to share it</a></p></div></article>
     </div>
+  </section>
+</div>
+
+<div class="page" id="p-updateholiday">
+  <header class="hero wrap svhero">
+    <div class="rule"></div>
+    <p class="lbl">Update &middot; <time datetime="2026-12-17">December 17, 2026</time></p>
+    <h1>Holiday <em>Schedule</em></h1>
+  </header>
+  <section class="sec wrap pvsec">
+    <div class="pv">
+      <article class="updbody"><p>Our office will be closed on Christmas Day, Friday, December 25, 2026, and New Year&rsquo;s Day, Friday, January 1, 2027, in observance of the national holidays in the USA.</p>
+        <p>Otherwise, we are open and operating as usual through the end of the year.</p>
+        <p>Need help? Email <a href="mailto:info@shipslg.com">info@shipslg.com</a> or use our <a href="#contact" data-nav data-scroll="ask">contact form</a>.</p></article>
+      <article class="updshare"><a class="updurl" href="#updateholiday" data-nav>shipslg.com/updates/holiday-schedule-2026</a><button type="button" class="btn" data-copy="https://shipslg.com/updates/holiday-schedule-2026/">Copy link</button></article>
+    </div>
+    <div class="btns"><a class="btn o" href="#updates" data-nav>All updates</a></div>
   </section>
 </div>
 
@@ -1516,7 +1539,7 @@
   </header>
   <section class="sec wrap pvsec">
     <div class="pv">
-      <article><p>We launched our new website, shipslg.com, on November 12, 2026. Our previous address, speciallogistics.net, is still active and will bring you to the new site.</p>
+      <article class="updbody"><p>We launched our new website, shipslg.com, on November 12, 2026. Our previous address, speciallogistics.net, is still active and will bring you to the new site.</p>
         <p>Our email addresses are moving to @shipslg.com as well. During the change you may hear from us at either address, and messages sent to our speciallogistics.net addresses still reach us.</p></article>
       <article class="updshare"><a class="updurl" href="#updatewebsite" data-nav>shipslg.com/updates/new-website</a><button type="button" class="btn" data-copy="https://shipslg.com/updates/new-website/">Copy link</button></article>
     </div>
@@ -1612,8 +1635,8 @@ document.getElementById("mclose").onclick=()=>{clearT();setMenu(false);mb.focus(
 addEventListener("keydown",e=>{if(e.key==="Escape"){clearT();setMenu(false)}});
 
 /* ---------- router ---------- */
-const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant",updates:"p-updates",updatewebsite:"p-updatewebsite"};
-const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group",updates:"Updates | Special Logistics Group",updatewebsite:"Our website is now shipslg.com | Special Logistics Group"};
+const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant",updates:"p-updates",updatewebsite:"p-updatewebsite",updateholiday:"p-updateholiday"};
+const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group",updates:"Updates | Special Logistics Group",updatewebsite:"Our website is now shipslg.com | Special Logistics Group",updateholiday:"Holiday Schedule | Special Logistics Group"};
 let pending=null, afterNav=null;
 /* page changes jump; smooth scrolling is only for moves within a page */
 const jump=f=>{ const h=document.documentElement, o=h.style.scrollBehavior; h.style.scrollBehavior="auto"; void getComputedStyle(h).scrollBehavior; f(); requestAnimationFrame(()=>{ h.style.scrollBehavior=o; }); };   /* the style read makes Chrome apply "auto" before the scroll */
@@ -1640,7 +1663,8 @@ function route(){
       jobs:"Current openings at Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana moving freight to hard-to-reach places.",
       documentationassistant:"Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you.",
       updates:"Company news and shipping notices from Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana.",
-      updatewebsite:"Special Logistics Group has a new website at shipslg.com, and our email addresses are moving to @shipslg.com. Our previous addresses still work."};
+      updatewebsite:"Special Logistics Group has a new website at shipslg.com, and our email addresses are moving to @shipslg.com. Our previous addresses still work.",
+      updateholiday:"Special Logistics Group is closed Christmas Day and New Year's Day, and open as usual the rest of the season. Here is how to reach us."};
     const m=document.querySelector('meta[name="description"]'); if(m&&DESC[path]) m.setAttribute("content",DESC[path]); }
   document.querySelectorAll(".tile").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")===HREF(path)));
   document.querySelectorAll(".nl").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===HREF(path)));

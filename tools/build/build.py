@@ -35,11 +35,13 @@ PAGES={ # key: (path, title, description, breadcrumb name)
    "Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you.","Documentation Assistant"),
  "updates":("/updates/","Updates | Special Logistics Group",
    "Company news and shipping notices from Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana.","Updates"),
+ "updateholiday":("/updates/holiday-schedule-2026/","Holiday Schedule 2026 | Special Logistics Group",
+   "Special Logistics Group is closed Christmas Day and New Year's Day, and open as usual the rest of the season. Here is how to reach us.","Holiday Schedule"),
  "updatewebsite":("/updates/new-website/","Our website is now shipslg.com | Special Logistics Group",
    "Special Logistics Group has a new website at shipslg.com, and our email addresses are moving to @shipslg.com. Our previous addresses still work.","Our website is now shipslg.com"),
 }
 # Single updates: the date each was posted. Their link preview and search data use it. Keep in step with src/site.html.
-UPDATES={"updatewebsite":"2026-12-17"}
+UPDATES={"updateholiday":"2026-12-17","updatewebsite":"2026-12-17"}
 # Published, but not linked from the site, left out of sitemap.xml and marked noindex for search engines.
 # To list a page publicly, take it out of here and link to it in src/site.html.
 UNLISTED={"jobs","documentationassistant"}
@@ -111,7 +113,7 @@ def main():
     # links and media paths
     def href(m):
         page,q=m.group(1),m.group(2) or ""; return 'href="'+PAGES[page][0]+q+'"'
-    s=re.sub(r'href="/services/"( data-nav)? data-scroll="([\w-]+)"',r'href="/services/#\2"\1',
+    s=re.sub(r'href="/(services|contact)/"( data-nav)? data-scroll="([\w-]+)"',r'href="/\1/#\3"\2',
              re.sub(r'href="#('+"|".join(PAGES)+r')(\?[^"]*)?"',href,s))
     s=s.replace('"media/','"/media/')
     # split the pages

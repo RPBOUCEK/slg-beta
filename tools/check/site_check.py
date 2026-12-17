@@ -8,7 +8,7 @@ and SEO basics (one h1, title and description lengths, canonical, share tags, st
 import asyncio, sys, re, json, pathlib, threading, http.server, functools, socketserver
 from playwright.async_api import async_playwright
 ROOT=pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else pathlib.Path(__file__).resolve().parents[2]
-PAGES=["/","/services/","/about/","/myslg/","/contact/","/privacy/","/updates/","/updates/new-website/","/jobs/","/jobs/documentationassistant/"]
+PAGES=["/","/services/","/about/","/myslg/","/contact/","/privacy/","/updates/","/updates/holiday-schedule-2026/","/updates/new-website/","/jobs/","/jobs/documentationassistant/"]
 UNLISTED=["/jobs/","/jobs/documentationassistant/"]   # must be noindex, out of the sitemap and not linked from the public pages
 VPS=[(320,568,True),(390,844,True),(768,1024,True),(1024,768,False),(1440,900,False),(1920,1080,False)]
 class H(http.server.SimpleHTTPRequestHandler):

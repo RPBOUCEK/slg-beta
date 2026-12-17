@@ -27,7 +27,7 @@
 <script>try{localStorage.removeItem("slg-theme")}catch(e){}</script>
 <link rel="preload" href="/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site-94cf8c3365.css">
+<link rel="stylesheet" href="/assets/site-f96632254a.css">
 <script>window.SLG_MP={page:"myslg"};</script>
 </head>
 <body>
@@ -197,8 +197,8 @@ document.getElementById("mclose").onclick=()=>{clearT();setMenu(false);mb.focus(
 addEventListener("keydown",e=>{if(e.key==="Escape"){clearT();setMenu(false)}});
 
 /* ---------- router ---------- */
-const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant",updates:"p-updates",updatewebsite:"p-updatewebsite"};
-const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group",updates:"Updates | Special Logistics Group",updatewebsite:"Our website is now shipslg.com | Special Logistics Group"};
+const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant",updates:"p-updates",updatewebsite:"p-updatewebsite",updateholiday:"p-updateholiday"};
+const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group",updates:"Updates | Special Logistics Group",updatewebsite:"Our website is now shipslg.com | Special Logistics Group",updateholiday:"Holiday Schedule | Special Logistics Group"};
 let pending=null, afterNav=null;
 /* page changes jump; smooth scrolling is only for moves within a page */
 const jump=f=>{ const h=document.documentElement, o=h.style.scrollBehavior; h.style.scrollBehavior="auto"; void getComputedStyle(h).scrollBehavior; f(); requestAnimationFrame(()=>{ h.style.scrollBehavior=o; }); };   /* the style read makes Chrome apply "auto" before the scroll */
@@ -225,7 +225,8 @@ function route(){
       jobs:"Current openings at Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana moving freight to hard-to-reach places.",
       documentationassistant:"Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you.",
       updates:"Company news and shipping notices from Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana.",
-      updatewebsite:"Special Logistics Group has a new website at shipslg.com, and our email addresses are moving to @shipslg.com. Our previous addresses still work."};
+      updatewebsite:"Special Logistics Group has a new website at shipslg.com, and our email addresses are moving to @shipslg.com. Our previous addresses still work.",
+      updateholiday:"Special Logistics Group is closed Christmas Day and New Year's Day, and open as usual the rest of the season. Here is how to reach us."};
     const m=document.querySelector('meta[name="description"]'); if(m&&DESC[path]) m.setAttribute("content",DESC[path]); }
   document.querySelectorAll(".tile").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")===HREF(path)));
   document.querySelectorAll(".nl").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===HREF(path)));

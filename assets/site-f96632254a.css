@@ -781,7 +781,7 @@
   .pv .upd h2 a:hover{text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:3px;text-underline-offset:4px}
   .upd time{font-size:15px;font-weight:700;line-height:1.65}
   .updlink{margin-top:18px!important}
-  .updlink a,.updshare a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+  .updlink a,.updshare a,.pv .upd p a,.updbody p a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
   .pv .updshare{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
   .updshare .btn{font-family:inherit;cursor:pointer}
   #p-updates .sub a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px}

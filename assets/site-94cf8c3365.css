@@ -767,6 +767,25 @@
   .jobfacts dt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;padding-top:3px}
   .jobfacts dd{margin:0;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--mut)}
   @media(max-width:600px){.jobfacts div{grid-template-columns:minmax(0,1fr)}}
+  /* updates: the strip on Home, the list page and one page per update */
+  .lup{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:22px;border-top:1px solid var(--g)}
+  .lup+.cta{margin-top:0}
+  .lup h2{font-size:12px;line-height:1.3;letter-spacing:.13em;text-transform:uppercase;background:var(--b);color:var(--onB);padding:7px 12px}
+  .lup time{font-size:15px;color:var(--mut)}
+  .lup a{text-decoration:none}
+  .lup .lupt{flex:1 1 240px;min-width:0;padding:8px 0;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .lup .lupt:hover{text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:3px;text-underline-offset:4px}
+  .lup .lupa{padding:8px 0 4px;font-size:15px;font-weight:700;border-bottom:2px solid var(--b)}
+  .pv .upd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 36px}
+  .pv .upd h2{max-width:none}.pv .upd h2 a{text-decoration:none}
+  .pv .upd h2 a:hover{text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:3px;text-underline-offset:4px}
+  .upd time{font-size:15px;font-weight:700;line-height:1.65}
+  .updlink{margin-top:18px!important}
+  .updlink a,.updshare a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+  .pv .updshare{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+  .updshare .btn{font-family:inherit;cursor:pointer}
+  #p-updates .sub a{color:var(--g);font-weight:700;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:4px}
+  @media(max-width:600px){.pv .upd{grid-template-columns:minmax(0,1fr)}}
   /* services film: quiet autoplay, one clear tap for sound, minimal controls */
   .vsec{padding-top:0!important;border-top:0!important}
   .vp{position:relative;aspect-ratio:16/9;background:#141414 url(/media/slg-promo-poster.jpg) center/cover no-repeat;overflow:hidden;border:1px solid var(--g);isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}

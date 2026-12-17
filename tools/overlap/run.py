@@ -19,8 +19,8 @@ SRC=(ROOT/"src"/"site.html").as_uri()
 CHECK=(HERE/'check.js').read_text(); MOCK=(HERE/'mock.js').read_text()
 VPS=[(440,956,True),(844,390,True),(932,430,True),(320,568,True),(360,780,True),(375,667,True),(390,844,True),(414,896,True),(430,932,True),(768,1024,True),(1024,768,False),(1280,800,False),(1440,900,False)]
 if len(sys.argv)>1: VPS=[v for v in VPS if str(v[0]) in sys.argv[1].split(',')]
-PAGES=["home","about","services","myslg","contact"]
-URL={"home":"/","about":"/about/","services":"/services/","myslg":"/myslg/","contact":"/contact/","privacy":"/privacy/","jobs":"/jobs/","documentationassistant":"/jobs/documentationassistant/"}
+PAGES=["home","about","services","myslg","contact","updates","updatewebsite"]
+URL={"home":"/","about":"/about/","services":"/services/","myslg":"/myslg/","contact":"/contact/","privacy":"/privacy/","jobs":"/jobs/","documentationassistant":"/jobs/documentationassistant/","updates":"/updates/","updatewebsite":"/updates/new-website/"}
 
 class _H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass

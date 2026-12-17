@@ -3,8 +3,8 @@
 The public website of Special Logistics Group, LLC (SLG), an FMC-licensed NVOCC in Elkhart,
 Indiana. It is a static site served by GitHub Pages from the `main` branch of this repo.
 
-- **Live site:** https://shipslg.com (six public pages: `/`, `/services/`, `/about/`, `/myslg/`,
-  `/contact/`, `/privacy/`), plus `/jobs/` and `/jobs/documentationassistant/`, which are **unlisted**: live for anyone with the link,
+- **Live site:** https://shipslg.com (public pages: `/`, `/services/`, `/about/`, `/myslg/`,
+  `/contact/`, `/privacy/`, `/updates/` and one page per update under it), plus `/jobs/` and `/jobs/documentationassistant/`, which are **unlisted**: live for anyone with the link,
   but not in the menu, footer or sitemap, and marked `noindex` (see `UNLISTED` in the build script)
 - **Old domain:** https://speciallogistics.net now forwards to shipslg.com (see
   [Domains](#domains-and-dns)). Email on @speciallogistics.net is unchanged.
@@ -31,7 +31,7 @@ CNAME                  shipslg.com (must match the DNS, see below)
 ```
 
 Everything else in the repo root is **generated** by the build and is overwritten every time:
-`index.html`, `services/`, `about/`, `myslg/`, `contact/`, `privacy/`, `jobs/` (each an `index.html`),
+`index.html`, `services/`, `about/`, `myslg/`, `contact/`, `privacy/`, `updates/`, `jobs/` (each an `index.html`),
 `404.html`, `sitemap.xml`, `robots.txt` and `assets/`. Never edit those by hand.
 
 ## Making a change
@@ -65,13 +65,29 @@ Claude to roll the site back to an earlier commit.
 
 - Brand colors are exact: grey `#282828`, yellow `#ffde59`. No pure black, no red.
 - No hard shipment counts. "85+" is the phrasing for countries served.
-- Avoid wording that dates the site or pigeonholes SLG by volume.
+- Outside Updates, avoid wording that dates the site or pigeonholes SLG by volume.
 - No em dashes.
 - Reviewer comments (family, colleagues) are applied only after the owner approves each one.
 
+## Posting an update
+
+Each update has its own page and short link (the first is `/updates/new-website/`), is listed in full
+on `/updates/`, and the newest one shows in the "Latest updates" strip near the bottom of Home. The
+strip hides itself once its date is about six months old. Easiest is to ask Claude. By hand, pick a
+key (lowercase letters only, starting with `update`, such as `updatewebsite`) and a short address, then:
+
+1. `src/site.html`: copy the `p-updatewebsite` page under the new key and edit it, including the link
+   in its Copy link row. Add the update to the top of the list in `p-updates`. Change the headline,
+   link and **both** dates in the Home strip (`.lup`). Add the key to `PAGES`, `TITLES` and `DESC`.
+2. `tools/build/build.py`: add the key to `PAGES` (address, title, description, headline) and
+   `UPDATES` (date).
+3. Add the address to `PAGES` in `tools/check/site_check.py`, then build, check and push as above.
+
+Once a link has been shared, do not change its address.
+
 ## Why one source, two shapes
 
-`src/site.html` holds all six pages with `#page` routing. The build splits it into real pages
+`src/site.html` holds all the pages with `#page` routing. The build splits it into real pages
 and sets `window.SLG_MP`, which switches the same script over to real URLs. The file still
 works as-is in a browser, which is what the private **review copy** on claude.ai is published
 from. Old links keep working: `/#services` and `/#contact?lane=East%20Africa` redirect to

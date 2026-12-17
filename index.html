@@ -27,8 +27,8 @@
 <script>try{localStorage.removeItem("slg-theme")}catch(e){}</script>
 <link rel="preload" href="/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site-4a0233f59b.css">
-<script>window.SLG_MP={page:"home"};(function(){var m=location.hash.match(/^#(services|about|contact|myslg|privacy)(\?.*)?$/);if(m)location.replace("/"+m[1]+"/"+(m[2]||""));})();</script>
+<link rel="stylesheet" href="/assets/site-6148b27151.css">
+<script>window.SLG_MP={page:"home"};(function(){var m=location.hash.match(/^#(services|about|contact|myslg|privacy|jobs)(\?.*)?$/);if(m)location.replace("/"+m[1]+"/"+(m[2]||""));})();</script>
 </head>
 <body>
 <div id="prog"></div>
@@ -192,8 +192,8 @@ document.getElementById("mclose").onclick=()=>{clearT();setMenu(false);mb.focus(
 addEventListener("keydown",e=>{if(e.key==="Escape"){clearT();setMenu(false)}});
 
 /* ---------- router ---------- */
-const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy"};
-const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group"};
+const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant"};
+const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group"};
 let pending=null, afterNav=null;
 /* page changes jump; smooth scrolling is only for moves within a page */
 const jump=f=>{ const h=document.documentElement, o=h.style.scrollBehavior; h.style.scrollBehavior="auto"; void getComputedStyle(h).scrollBehavior; f(); requestAnimationFrame(()=>{ h.style.scrollBehavior=o; }); };   /* the style read makes Chrome apply "auto" before the scroll */
@@ -216,7 +216,9 @@ function route(){
       about:"Special Logistics Group: founded by a lifelong mariner, with thousands of humanitarian shipments to 85+ countries for more than 100 NGOs, charities and ministries.",
       contact:"Talk to an expert at Special Logistics Group. Book a time, call +1 574 326 3152 or email info@speciallogistics.net.",
       myslg:"Track every Special Logistics Group shipment in mySLG, our online tracking portal.",
-      privacy:"How Special Logistics Group handles the information you send us. We do not sell personal data."};
+      privacy:"How Special Logistics Group handles the information you send us. We do not sell personal data.",
+      jobs:"Current openings at Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana moving freight to hard-to-reach places.",
+      documentationassistant:"Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you."};
     const m=document.querySelector('meta[name="description"]'); if(m&&DESC[path]) m.setAttribute("content",DESC[path]); }
   document.querySelectorAll(".tile").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")===HREF(path)));
   document.querySelectorAll(".nl").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===HREF(path)));

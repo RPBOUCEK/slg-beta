@@ -3,8 +3,9 @@
 The public website of Special Logistics Group, LLC (SLG), an FMC-licensed NVOCC in Elkhart,
 Indiana. It is a static site served by GitHub Pages from the `main` branch of this repo.
 
-- **Live site:** https://shipslg.com (six pages: `/`, `/services/`, `/about/`, `/myslg/`,
-  `/contact/`, `/privacy/`)
+- **Live site:** https://shipslg.com (six public pages: `/`, `/services/`, `/about/`, `/myslg/`,
+  `/contact/`, `/privacy/`), plus `/jobs/` and `/jobs/documentationassistant/`, which are **unlisted**: live for anyone with the link,
+  but not in the menu, footer or sitemap, and marked `noindex` (see `UNLISTED` in the build script)
 - **Old domain:** https://speciallogistics.net now forwards to shipslg.com (see
   [Domains](#domains-and-dns)). Email on @speciallogistics.net is unchanged.
 - **Owner of record for the site:** Corbin Boucek, General Manager (corbin@speciallogistics.net),
@@ -30,7 +31,7 @@ CNAME                  shipslg.com (must match the DNS, see below)
 ```
 
 Everything else in the repo root is **generated** by the build and is overwritten every time:
-`index.html`, `services/`, `about/`, `myslg/`, `contact/`, `privacy/` (each an `index.html`),
+`index.html`, `services/`, `about/`, `myslg/`, `contact/`, `privacy/`, `jobs/` (each an `index.html`),
 `404.html`, `sitemap.xml`, `robots.txt` and `assets/`. Never edit those by hand.
 
 ## Making a change

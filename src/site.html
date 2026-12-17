@@ -785,6 +785,15 @@
   .pv li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--b);border:1px solid var(--g)}
   .pv li b,.pv p b{color:var(--g)}
   .pv .pvdate{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cue);margin-top:1.4em}
+  /* jobs (unlisted pages) */
+  #p-jobs .pv h2{max-width:none}
+  .pv .joblbl{font-size:11px;line-height:1.3;color:var(--g);margin-bottom:12px}
+  .jobfacts{max-width:820px;margin:0 0 clamp(36px,5vw,64px);border:1px solid var(--g)}
+  .jobfacts div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px 20px;padding:18px clamp(16px,2.4vw,28px)}
+  .jobfacts div+div{border-top:1px solid var(--ln)}
+  .jobfacts dt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;padding-top:3px}
+  .jobfacts dd{margin:0;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--mut)}
+  @media(max-width:600px){.jobfacts div{grid-template-columns:minmax(0,1fr)}}
   /* services film: quiet autoplay, one clear tap for sound, minimal controls */
   .vsec{padding-top:0!important;border-top:0!important}
   .vp{position:relative;aspect-ratio:16/9;background:#141414 url(media/slg-promo-poster.jpg) center/cover no-repeat;overflow:hidden;border:1px solid var(--g);isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1385,6 +1394,75 @@
   </section>
 </div>
 
+<div class="page" id="p-jobs">
+  <header class="hero wrap svhero">
+    <div class="rule"></div>
+    <p class="lbl">Jobs</p>
+    <h1>Work <em>with us</em>.</h1>
+    <p class="sub">Special Logistics Group (SLG) is an FMC-licensed NVOCC in Elkhart, Indiana. We move humanitarian and commercial freight to some of the hardest-to-reach places in the world.</p>
+  </header>
+  <section class="sec wrap pvsec">
+    <div class="pv">
+      <article><p class="lbl joblbl">Part-time &middot; Remote &middot; Flexible hours</p>
+        <h2>Documentation Assistant</h2>
+        <p>Enter shipment data, prepare export documents and keep every file on schedule. About 4 hours a day, Monday to Friday. We will train you.</p>
+        <div class="btns"><a class="btn" href="#documentationassistant" data-nav>View the job</a></div></article>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="p-documentationassistant">
+  <header class="hero wrap svhero">
+    <div class="rule"></div>
+    <p class="lbl">Now hiring &middot; Part-time &middot; Remote &middot; Flexible hours</p>
+    <h1>Documentation Assistant</h1>
+    <p class="sub">Special Logistics Group (SLG) is an FMC-licensed NVOCC in Elkhart, Indiana. We move humanitarian and commercial freight to some of the hardest-to-reach places in the world. We need a reliable, detail-oriented person to enter shipment data, prepare export documents and keep every file on schedule. We will train you.</p>
+    <div class="btns"><a class="btn" href="mailto:info@shipslg.com?subject=Documentation%20Assistant%20application">Send your resume</a></div>
+  </header>
+  <section class="sec wrap pvsec">
+    <dl class="jobfacts">
+      <div><dt>Hours</dt><dd>Flexible. About 4 hours a day, Monday to Friday, with potential to grow up to 8. Mornings (8 AM to 12 PM Eastern) are typical, and we will work with you on a schedule.</dd></div>
+      <div><dt>Location</dt><dd>Remote</dd></div>
+      <div><dt>Reports to</dt><dd>General Manager, with daily direction from the operations and documentation team</dd></div>
+    </dl>
+    <div class="pv">
+      <article><h2>What <em>you&rsquo;ll do</em>.</h2>
+        <ul>
+          <li>Run basic operational reports, and send reports and documents to customers and vendors</li>
+          <li>Complete shipping documentation, including online forms with ocean carriers, Shipping Instructions and Bills of Lading</li>
+          <li>Check port receiving windows and document deadlines, and alert the team to changes</li>
+          <li>Work with truckers each morning to make sure appointments are on schedule</li>
+          <li>Work with trucking agents worldwide to support final delivery</li>
+          <li>Organize and maintain digital shipment records</li>
+          <li>Enter and update shipment data in our systems</li>
+          <li>Other duties as assigned</li>
+        </ul></article>
+      <article><h2>What <em>we expect</em>.</h2>
+        <ul>
+          <li><b>Be accurate.</b> Check your work against the source document before you submit it. A wrong weight, name or container number can delay a shipment or add cost.</li>
+          <li><b>Meet deadlines.</b> Carrier and port cutoffs do not move for us. If one is at risk, say so early, while there is still time to fix it.</li>
+          <li><b>Communicate.</b> Answer teammates promptly, and hand off anything unfinished before you sign off for the day.</li>
+          <li><b>Own the problem.</b> Try to solve it first, then ask. If you make a mistake, raise it right away so we can correct it.</li>
+        </ul></article>
+      <article><h2>What <em>you bring</em>.</h2>
+        <ul>
+          <li>Strong general computer skills, including typing, online forms and Microsoft Office</li>
+          <li>Close attention to detail</li>
+          <li>Good problem-solving skills and comfort learning new software</li>
+          <li>The ability to stay organized while working remotely</li>
+        </ul></article>
+      <article><h2>Your first <em>90 days</em>.</h2>
+        <ul>
+          <li><b>By day 30:</b> You know our systems, complete routine data entry with a teammate reviewing your work, and help confirm truck appointments.</li>
+          <li><b>By day 60:</b> You handle the daily deadline checks and standard carrier forms with only spot checks.</li>
+          <li><b>By day 90:</b> You manage your daily tasks on your own, with few corrections, and flag problems before they become delays.</li>
+        </ul></article>
+      <article><h2>Ready to <em>apply?</em></h2>
+        <p>Send your resume to <a href="mailto:info@shipslg.com?subject=Documentation%20Assistant%20application">info@shipslg.com</a>. Learn more <a href="#about" data-nav>about us</a> or see <a href="#jobs" data-nav>all openings</a>.</p></article>
+    </div>
+  </section>
+</div>
+
 <footer><div class="in wrap">
   <a class="fflag" id="fflagl" href="#about" data-nav aria-label="Alpha over India: read why we will not abandon you" title="Alpha over India: we will not abandon you"><canvas id="fflag" width="46" height="56" aria-hidden="true"></canvas></a>
   <div class="l"><a href="#services" data-nav>Services</a><a href="#about" data-nav>About Us</a><a href="#contact" data-nav>Contact</a><a href="#myslg" data-nav>mySLG</a><a href="#privacy" data-nav>Privacy</a></div>
@@ -1473,8 +1551,8 @@ document.getElementById("mclose").onclick=()=>{clearT();setMenu(false);mb.focus(
 addEventListener("keydown",e=>{if(e.key==="Escape"){clearT();setMenu(false)}});
 
 /* ---------- router ---------- */
-const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy"};
-const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group"};
+const PAGES={home:"p-home",services:"p-services",about:"p-about",contact:"p-contact",myslg:"p-myslg",privacy:"p-privacy",jobs:"p-jobs",documentationassistant:"p-documentationassistant"};
+const TITLES={home:"Special Logistics Group | Freight to the world\u2019s hardest-to-reach places",services:"Services | Special Logistics Group",about:"About Us | Special Logistics Group",contact:"Contact | Special Logistics Group",myslg:"mySLG | Special Logistics Group",privacy:"Privacy | Special Logistics Group",jobs:"Jobs | Special Logistics Group",documentationassistant:"Documentation Assistant, Part-Time Remote | Special Logistics Group"};
 let pending=null, afterNav=null;
 /* page changes jump; smooth scrolling is only for moves within a page */
 const jump=f=>{ const h=document.documentElement, o=h.style.scrollBehavior; h.style.scrollBehavior="auto"; void getComputedStyle(h).scrollBehavior; f(); requestAnimationFrame(()=>{ h.style.scrollBehavior=o; }); };   /* the style read makes Chrome apply "auto" before the scroll */
@@ -1497,7 +1575,9 @@ function route(){
       about:"Special Logistics Group: founded by a lifelong mariner, with thousands of humanitarian shipments to 85+ countries for more than 100 NGOs, charities and ministries.",
       contact:"Talk to an expert at Special Logistics Group. Book a time, call +1 574 326 3152 or email info@speciallogistics.net.",
       myslg:"Track every Special Logistics Group shipment in mySLG, our online tracking portal.",
-      privacy:"How Special Logistics Group handles the information you send us. We do not sell personal data."};
+      privacy:"How Special Logistics Group handles the information you send us. We do not sell personal data.",
+      jobs:"Current openings at Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana moving freight to hard-to-reach places.",
+      documentationassistant:"Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you."};
     const m=document.querySelector('meta[name="description"]'); if(m&&DESC[path]) m.setAttribute("content",DESC[path]); }
   document.querySelectorAll(".tile").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")===HREF(path)));
   document.querySelectorAll(".nl").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===HREF(path)));

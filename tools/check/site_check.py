@@ -8,7 +8,8 @@ and SEO basics (one h1, title and description lengths, canonical, share tags, st
 import asyncio, sys, re, json, pathlib, threading, http.server, functools, socketserver
 from playwright.async_api import async_playwright
 ROOT=pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else pathlib.Path(__file__).resolve().parents[2]
-PAGES=["/","/services/","/about/","/myslg/","/contact/","/privacy/"]
+PAGES=["/","/services/","/about/","/myslg/","/contact/","/privacy/","/jobs/","/jobs/documentationassistant/"]
+UNLISTED=["/jobs/","/jobs/documentationassistant/"]   # must be noindex, out of the sitemap and not linked from the public pages
 VPS=[(320,568,True),(390,844,True),(768,1024,True),(1024,768,False),(1440,900,False),(1920,1080,False)]
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -71,7 +72,7 @@ async def main():
         if d['pages']!=1: probs.append(f"{path}: {d['pages']} page sections in the file")
         if d['emptyLinks']: probs.append(f"{path}: links with no text {d['emptyLinks']}")
         for l in d['links']:
-            if l.startswith("#") and re.match(r"#(home|services|about|contact|myslg|privacy)\b",l): probs.append(f"{path}: old #page link {l}")
+            if l.startswith("#") and re.match(r"#(home|services|about|contact|myslg|privacy|jobs|documentationassistant)\b",l): probs.append(f"{path}: old #page link {l}")
             if l.startswith("/"): allpaths.add(l.split("#")[0].split("?")[0])
     for l in sorted(allpaths):
         f=ROOT/l.lstrip("/"); f=f/"index.html" if l.endswith("/") or l=="" else f
@@ -80,7 +81,13 @@ async def main():
     if len(set(titles))!=len(titles): probs.append("duplicate page titles")
     if len(set(descs))!=len(descs): probs.append("duplicate descriptions")
     sm=(ROOT/"sitemap.xml").read_text() if (ROOT/"sitemap.xml").exists() else ""
+    for path in UNLISTED:
+        if path in sm: probs.append(f"sitemap lists unlisted page {path}")
+        if '<meta name="robots" content="noindex">' not in (ROOT/path.strip("/")/"index.html").read_text(encoding="utf-8"): probs.append(f"{path}: noindex missing")
+        for o,d in seo.items():
+            if o not in UNLISTED and path in d['links']: probs.append(f"{o} links to unlisted page {path}")
     for path in PAGES:
+        if path in UNLISTED: continue
         if f"<loc>https://shipslg.com{path}</loc>" not in sm: probs.append(f"sitemap missing {path}")
     for f in ["robots.txt","404.html","CNAME",".nojekyll"]:
         if not (ROOT/f).exists() and ROOT.name!="site": probs.append(f"missing {f}")

@@ -4,7 +4,7 @@
                   review artifact is published from (see claude/beta-site-handoff.md).
   python3 tools/build/build.py
                   writes the real pages GitHub Pages serves from the repo root:
-                    index.html, services/, about/, myslg/, contact/, privacy/ (each index.html),
+                    index.html, services/, about/, myslg/, contact/, privacy/, jobs/, jobs/documentationassistant/ (each index.html),
                     404.html, sitemap.xml, robots.txt and assets/ (shared CSS, images, map data).
 
 Each built page holds only its own section, its own title, description, canonical URL, share tags and
@@ -29,7 +29,15 @@ PAGES={ # key: (path, title, description, breadcrumb name)
    "Talk to an expert at Special Logistics Group. Book a time, call +1 574 326 3152 or email info@speciallogistics.net.","Contact"),
  "privacy":("/privacy/","Privacy | Special Logistics Group",
    "How Special Logistics Group handles the information you send us. We do not sell personal data.","Privacy"),
+ "jobs":("/jobs/","Jobs | Special Logistics Group",
+   "Current openings at Special Logistics Group, an FMC-licensed NVOCC in Elkhart, Indiana moving freight to hard-to-reach places.","Jobs"),
+ "documentationassistant":("/jobs/documentationassistant/","Documentation Assistant, Part-Time Remote | Special Logistics Group",
+   "Part-time remote opening at Special Logistics Group: Documentation Assistant. Flexible hours, about 4 a day, and we will train you.","Documentation Assistant"),
 }
+# Published, but not linked from the site, left out of sitemap.xml and marked noindex for search engines.
+# To list a page publicly, take it out of here and link to it in src/site.html.
+UNLISTED={"jobs","documentationassistant"}
+PARENT={"documentationassistant":"jobs"}   # pages that sit under another page
 EXT={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}
 # Pictures that are bigger than they are ever drawn. Keyed by the sha1 of the bytes in src/site.html,
 # so changing a picture drops it back to "leave it alone" and the build says so.
@@ -98,7 +106,7 @@ def main():
     def href(m):
         page,q=m.group(1),m.group(2) or ""; return 'href="'+PAGES[page][0]+q+'"'
     s=re.sub(r'href="/services/"( data-nav)? data-scroll="([\w-]+)"',r'href="/services/#\2"\1',
-             re.sub(r'href="#(home|services|about|contact|myslg|privacy)(\?[^"]*)?"',href,s))
+             re.sub(r'href="#(home|services|about|contact|myslg|privacy|jobs|documentationassistant)(\?[^"]*)?"',href,s))
     s=s.replace('"media/','"/media/')
     # split the pages
     starts=[(mm.start(),mm.group(1)) for mm in re.finditer(r'<div class="page" id="p-([a-z]+)">',s)]
@@ -124,22 +132,24 @@ def main():
             h=re.sub(r'(<meta name="twitter:title" content=")[^"]*"',lambda m:m.group(1)+esc(title)+'"',h)
         h=re.sub(r'(<meta property="og:description" content=")[^"]*"',lambda m:m.group(1)+esc(desc)+'"',h)
         h=re.sub(r'(<meta name="twitter:description" content=")[^"]*"',lambda m:m.group(1)+esc(desc)+'"',h)
+        if k in UNLISTED: h=h.replace('<link rel="canonical"','<meta name="robots" content="noindex">\n<link rel="canonical"',1)
         graph=list(org["@graph"])+[{"@type":"ContactPage" if k=="contact" else "AboutPage" if k=="about" else "WebPage","@id":url+"#page","url":url,"name":title,"description":desc,
                "isPartOf":{"@id":SITE+"/#site"},"about":{"@id":SITE+"/#org"},"inLanguage":"en-US"}]
         if k!="home":
-            graph.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":crumb,"item":url}]})
+            trail=[("Home",SITE+"/")]+([(PAGES[PARENT[k]][3],SITE+PAGES[PARENT[k]][0])] if k in PARENT else [])+[(crumb,url)]
+            graph.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(trail)]})
         h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":"))+"</script>",h,flags=re.S)
         boot=f'<script>window.SLG_MP={{page:"{k}"}};'
         if k=="home":   # old single-file links such as /#services or /#services?film go to the real page
-            boot+='(function(){var m=location.hash.match(/^#(services|about|contact|myslg|privacy)(\\?.*)?$/);if(m)location.replace("/"+m[1]+"/"+(m[2]||""));})();'
+            boot+='(function(){var m=location.hash.match(/^#(services|about|contact|myslg|privacy|jobs)(\\?.*)?$/);if(m)location.replace("/"+m[1]+"/"+(m[2]||""));})();'
         h=h+boot+"</script>\n"
         sec=secs[k].replace('<div class="page" id="p-'+k+'">','<div class="page on" id="p-'+k+'">',1)
         body=after.replace("<!--GEO-->",f'<script src="/assets/{geoname}"></script>' if k=="services" else "")
         out=before[:hs]+h+before[he:]+sec+body
-        dest=ROOT/("index.html" if k=="home" else path.strip("/")+"/index.html"); dest.parent.mkdir(exist_ok=True)
+        dest=ROOT/("index.html" if k=="home" else path.strip("/")+"/index.html"); dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(out,encoding="utf-8"); print(f"{str(dest.relative_to(ROOT)):24} {len(out)//1024:5} KB")
     (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-        "".join(f"  <url><loc>{SITE+p[0]}</loc><lastmod>{today}</lastmod></url>\n" for p in PAGES.values())+"</urlset>\n")
+        "".join(f"  <url><loc>{SITE+p[0]}</loc><lastmod>{today}</lastmod></url>\n" for k,p in PAGES.items() if k not in UNLISTED)+"</urlset>\n")
     (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     fav=re.search(r'<link rel="icon"[^>]*>',head).group(0)
     (ROOT/"404.html").write_text(f'''<!doctype html>
